@@ -1,0 +1,803 @@
+.sk-ccd-container {
+   position: fixed;
+   left: 0;
+   right: 0;
+   bottom: 0;
+   padding: 25px 25px 15px;
+   color: #cdcdcd;
+   font-family: Lato2, Helvetica, Arial, sans-serif;
+   font-size: 13px;
+   line-height: 18px;
+   background-color: rgba(51,51,51,0.95);
+   z-index: 10000; /* Place the container above everything else in the site */
+}
+
+/* Move the left position in AA when not in preview, so it will not overlap the left menu */
+.aa_top_menu_body:not(.sk-in-preview-mode) .sk-ccd-container {
+   left: 70px;
+}
+
+.sk-ccd-content {
+   width: 100%;
+   padding-right: 10px;
+}
+
+.sk-ccd-container h2 {
+   margin-bottom: 10px;
+   color: #cdcdcd;
+   font-family: Lato2, Helvetica, Arial, sans-serif;
+   font-weight: bold;
+   font-size: 16px;
+   line-height: 18px;
+}
+
+.sk-ccd-button-wrapper {
+   display: flex;
+   align-self: flex-end;
+}
+
+.sk-ccd-reject-button {
+   display: flex;
+   opacity: 0.8;
+}
+
+
+.sk-ccd-container .sk-ccd-content {
+   overflow: auto;
+   max-height: 50vh;
+}
+
+.sk-ccd-container h1 {
+   margin-bottom: 10px;
+   font-family: Lato2, Helvetica, Arial, sans-serif;
+   font-size: 18px;
+   font-weight: bold;
+}
+
+.sk-ccd-container p {
+   margin-bottom: 5px;
+   font-size: 14px;
+}
+
+.sk-ccd-container p,
+.sk-ccd-container p.plain,
+.sk-ccd-container div,
+.sk-ccd-container div.plain,
+.sk-ccd-container a,
+.sk-ccd-container a.plain,
+.sk-ccd-container li {
+   font-family: Lato2, Helvetica, Arial, sans-serif;
+}
+
+.sk-ccd-container ul {
+   margin: 0;
+   padding: 0;
+   list-style: none;
+   font-size: 14px;
+}
+
+.sk-ccd-container ul li {
+   display: inline-block;
+   padding: 0 20px;
+   text-align: center;
+   white-space: nowrap;
+   min-width: 140px;
+   -webkit-box-sizing: border-box;
+   box-sizing: border-box;
+   border-left: 1px solid;
+   border-color: inherit;
+}
+
+.sk-ccd-container ul li:first-child {
+   padding-left: 0;
+   border: none;
+}
+
+.sk-ccd-container a {
+   color: #6298F2;
+}
+
+
+
+@media screen and (max-width: 600px) {
+   .sk-ccd-container {
+      padding: 5px 10px;
+   }
+}
+
+.sk-ccd-content table {
+   width: 100%;
+   margin: 10px 0;
+   padding: 4px 5px;
+   background-color: #504f4e;
+}
+
+.sk-ccd-content table tbody tr:first-child  {
+   color: #f5f3f3;
+   font-weight: bold;
+}
+
+.btn-root {
+   background: none;
+   display: inline-block;
+   cursor: pointer;
+   height: 30px;
+   margin: 0 1px;
+}
+
+.btn-primary {
+   background-color: #35b291;
+}
+
+.btn-primary.btn-root-down,
+.btn-primary.btn-root-over {
+   background-color: #35b291;
+}
+
+.btn-orange {
+   border: 1px solid #E37A00;
+   background-color: #E37A00;
+}
+
+.btn-orange.btn-root-down,
+.btn-orange.btn-root-over {
+   border: 1px solid #BA6400;
+   background-color: #BA6400;
+}
+
+.btn-secondary {
+   border: 1px solid #00abde;
+   background-color: #00abde;
+}
+
+.btn-secondary.btn-root-down,
+.btn-secondary.btn-root-over,
+.btn-secondary:hover {
+   border-color: #007da2;
+   background-color: #007da2;
+}
+
+.btn-outlined {
+   height: 24px;
+   background: transparent;
+   border-radius: 25px;
+   border: solid 1px #00abde;
+}
+
+.btn-root.btn-outlined p.btn-caption {
+   padding: 0 20px;
+   line-height: 24px;
+   color: #00abde;
+}
+
+.btn-primary-outlined {
+   height: 26px; /* height like btn-primary minus 4px for border width  */
+   background: transparent;
+   border: solid 2px #35b291;
+}
+
+.btn-primary:hover,
+.btn-primary-outlined:hover {
+   background-color: #28896f;
+}
+.btn-primary-outlined:hover {
+   border: solid 2px #28896f;
+}
+
+.btn-primary-outlined:hover p.btn-caption {
+   color: #fff;
+}
+
+.btn-alert {
+   border: 1px solid #cd4848;
+   background-color: #ec5c5b;
+}
+
+.btn-alert.btn-root-down,
+.btn-alert.btn-root-over {
+   border-color: #cf4747;
+   background-color: #fe5453;
+}
+
+.btn-primary,
+.btn-secondary,
+.btn-alert,
+.btn-white,
+.btn-orange {
+   border-radius: 10px;
+   color: #ffffff;
+   box-shadow: 0px 3px 6px rgba(0, 0, 0, 0.16);
+}
+
+.btn-root p.btn-caption {
+   font-family: Lato2, Helvetica, Arial, sans-serif;
+   font-size: 13px;
+   font-style: normal;
+   font-weight: normal;
+   padding: 0px 15px 0px 15px;
+   margin: 0px;
+   border: 0px;
+   line-height: 31px;
+   white-space: nowrap;
+   color: #cdcdcd;
+}
+
+.btn-primary p.btn-caption,
+.btn-secondary p.btn-caption,
+.btn-alert p.btn-caption,
+.btn-white p.btn-caption,
+.btn-orange p.btn-caption {
+   color: #ffffff;
+}
+
+.btn-transparent p.btn-caption {
+   font-weight: bold;
+   padding: 0;
+   color: #05acde;
+}
+
+.btn-primary-outlined p.btn-caption {
+   color: #35b291;
+   line-height: 27px  /* minus 4px for border width  */
+}
+
+.btn-bluetext p.btn-caption {
+   color: #0071bc;
+   font-family: Lato2, Helvetica, Arial, sans-serif;
+   font-weight: bold;
+   font-size: 14px;
+   padding: 0;
+}
+
+.btn-white {
+   border: 1px solid #d5d5d5;
+   background-color: #fff;
+}
+
+.btn-white.btn-root-down,
+.btn-white.btn-root-over {
+   border-color: #adadad;
+   background-color: #f5f5f5;
+}
+
+.btn-white p.btn-caption {
+   color: #3a3a3a;
+}
+
+.btn-root-disabled {
+   cursor: default;
+}
+
+.btn-root-disabled p.btn-caption {
+   opacity: 0.5;
+}
+
+.btn-root.btn-none {
+   background: none !important
+}
+
+.btn-root.btn-link p.btn-caption {
+   position: relative;
+   height: 25px;
+   padding: 0;
+   margin: 0 15px;
+}
+.btn-root.btn-link p.btn-caption:after {
+   width: 100%;
+   content: '';
+   position: absolute;
+   left: 0;
+   bottom: 1px;
+   border-width: 0 0 1px;
+   border-style: solid;
+   height: 25px;
+}
+
+.btn-left p.btn-caption {
+   padding-left: 20px;
+}
+
+.btn-right p.btn-caption {
+   padding-right: 20px;
+}
+
+
+/*--- Large Buttons --------------------------------------------------------*/
+
+.btn-large {
+   height: 40px;
+}
+
+.btn-large p.btn-caption {
+   padding: 0 20px 0 20px;
+   line-height: 40px;
+}
+
+
+/*--- Small Buttons --------------------------------------------------------*/
+
+.btn-small {
+   height: 21px;
+}
+
+.btn-small p.btn-caption {
+   font-size: 11px;
+   line-height: 21px;
+   padding: 0px 12px 0px 12px;
+}
+
+.btn-small.btn-left p.btn-caption {
+   padding-left: 16px;
+}
+
+.btn-small.btn-right p.btn-caption {
+   padding-right: 16px;
+}
+
+.btn-root.btn-link.btn-small p.btn-caption {
+   height: 21px;
+}
+
+.btn-root.btn-link.btn-small p.btn-caption:after {
+   width: 100%;
+   content: '';
+   position: absolute;
+   left: 0;
+   bottom: 1px;
+   border-width: 0 0 1px;
+   border-style: solid;
+   height: 16px;
+}
+
+
+/**** ICONS BUTTONS ********************************************************/
+
+.btn-root.btn-icon p.btn-caption {
+   padding-left: 30px;
+   background: url('/Shared/Images/buttons.svg') no-repeat 0 30px / 30px;
+}
+
+.btn-root.btn-icon.btn-no-caption .btn-caption {
+   height: 28px;
+   padding-left: 22px;
+}
+
+.btn-root.btn-icon-gear p.btn-caption {
+   background-position: 5px 0px;
+}
+
+.btn-root.btn-icon-page p.btn-caption {
+   background-position: 5px -31px;
+}
+
+.btn-root.btn-icon-add p.btn-caption {
+   background-position: 2px -690px;
+}
+
+.btn-root.btn-icon-preview p.btn-caption {
+   background-position: 4px -60px;
+}
+
+.btn-root.btn-icon-globe p.btn-caption {
+   background-position: 5px -91px;
+}
+
+.btn-root.btn-icon-checked p.btn-caption {
+   background-image: url('/Shared/Images/published-share-icons.svg');
+   background-position: 8px -287px;
+   background-size: auto;
+}
+
+.btn-root.btn-icon-edit p.btn-caption {
+   background-position: 4px -600px;
+}
+
+.btn-root.btn-icon-reload p.btn-caption {
+   background: url('/Shared/Images/Window/window.svg') no-repeat 2px -26px / 33px;
+}
+.btn-root.btn-icon-reload-dark p.btn-caption {
+   background: url('/Shared/UIComponents/Internal/RTE/Images/buttons.svg') no-repeat -7px -1789px / 47px;
+}
+
+.btn-root.btn-icon-open p.btn-caption {
+   background-position: 5px -270px;
+}
+
+.btn-root.btn-icon-delete p.btn-caption {
+   background-position: 5px -300px;
+}
+
+.btn-root.btn-icon-plus p.btn-caption {
+   background-position: 5px -331px;
+}
+
+.btn-root.btn-icon-confirm p.btn-caption {
+   background-position: 5px -509px;
+}
+
+.btn-root.btn-icon-preferences p.btn-caption {
+   background-image: url('/Shared/Images/Object/sk_btn_sprite_icons.png');
+   background-position: 10px -233px;
+}
+
+.btn-root.btn-icon-zoom p.btn-caption {
+   background-image: url('/Shared/Images/Object/sk_btn_sprite_icons.png');
+   background-position: 10px -293px;
+}
+
+.btn-root.btn-icon-help p.btn-caption {
+   background: url('/Shared/Images/Window/window.svg') no-repeat 2px -139px / 34px;
+}
+
+.btn-root.btn-icon-upload p.btn-caption {
+   background-position: 5px -451px
+}
+
+.btn-root.btn-icon-pencil p.btn-caption {
+   background-position: 4px -541px
+}
+
+.btn-root.btn-icon-calculator p.btn-caption {
+   background-position: 5px -569px
+}
+
+.btn-root.btn-icon-arrowright p.btn-caption {
+   background-position: 5px -420px
+}
+
+.btn-root.btn-icon-arrowleft p.btn-caption {
+   background-position: 4px -390px
+}
+
+.btn-root.btn-icon-sandbox p.btn-caption {
+   background-position: 4px -360px
+}
+
+.btn-root.btn-icon-x p.btn-caption {
+   background-position: 4px -481px
+}
+
+.btn-root.btn-icon-check p.btn-caption {
+   background-position: 4px -779px
+}
+
+.btn-root.btn-icon-restore p.btn-caption {
+   background-position: 3px -1140px;
+}
+
+/*--- Small Buttons Icon --------------------------------------------------------*/
+
+.btn-root.btn-small.btn-icon p.btn-caption {
+   padding-left: 27px;
+}
+
+.btn-root.btn-small.btn-icon-page p.btn-caption {
+   background-position: 3px -36px;
+}
+
+.btn-root.btn-small.btn-icon-add p.btn-caption {
+   background-position: 0px -695px;
+}
+
+.btn-root.btn-small.btn-icon-preview p.btn-caption {
+   background-position: 1px -65px;
+}
+
+.btn-root.btn-small.btn-icon-globe p.btn-caption {
+   background-position: 2px -96px;
+}
+
+.btn-root.btn-small.btn-icon-checked p.btn-caption {
+   background-image: url('/Shared/Images/published-share-icons.svg');
+   background-position: 8px -287px;
+   background-size: auto;
+}
+
+.btn-root.btn-small.btn-icon-delete p.btn-caption {
+   background-position: 0px -665px;
+}
+
+.btn-root.btn-small.btn-icon-plus p.btn-caption {
+   background-position: 0px -336px;
+}
+
+.btn-root.btn-small.btn-icon-confirm p.btn-caption {
+   background-position: 0px -515px;
+}
+
+.btn-root.btn-small.btn-icon-edit p.btn-caption {
+   background-position: 2px -606px;
+}
+
+.btn-root.btn-small.btn-icon-edit-dark p.btn-caption {
+   background: url('/Shared/UIComponents/Internal/RTE/Images/buttons.svg') no-repeat -7px -1814px / 47px;
+}
+
+.btn-root.btn-small.btn-icon-preferences p.btn-caption {
+   background-position: 8px -239px;
+}
+
+.btn-root.btn-small.btn-icon-zoom p.btn-caption {
+   background-position: 8px -298px;
+}
+
+.btn-root.btn-small.btn-icon-reload p.btn-caption {
+   background: url('/Shared/Images/Window/window.svg') no-repeat 0px -28px / 33px;
+}
+
+.btn-root.btn-small.btn-icon-open p.btn-caption {
+   background-position: -1px -275px;
+}
+
+.btn-root.btn-small.btn-icon-help p.btn-caption {
+   background: url('/Shared/Images/Window/window.svg') no-repeat 0px -118px / 33px;
+}
+
+.btn-root.btn-small.btn-icon-gear p.btn-caption {
+   background-position: 2px -5px;
+}
+
+.btn-root.btn-small.btn-icon-upload p.btn-caption {
+   background-position: 2px -456px
+}
+
+.btn-root.btn-small.btn-icon-pencil p.btn-caption {
+   background-position: 1px -546px
+}
+
+.btn-root.btn-small.btn-icon-calculator p.btn-caption {
+   background-position: 2px -574px
+}
+
+.btn-root.btn-small.btn-icon-x p.btn-caption {
+   background-position: 1px -486px;
+}
+
+.btn-root.btn-small.btn-icon-x-dark p.btn-caption {
+   background-position: 1px -725px;
+}
+
+.btn-root.btn-small.btn-icon-arrowleft p.btn-caption {
+   background-position: 1px -395px;
+}
+
+.btn-root.btn-small.btn-icon-arrowright p.btn-caption {
+   background-position: 2px -425px;
+}
+
+.btn-root.btn-small.btn-icon-sandbox p.btn-caption {
+   background-position: 2px -365px;
+}
+
+
+/*--- Help Button --------------------------------------------------------*/
+
+.btn-help {
+   background: url('/Shared/Images/Window/window.svg') no-repeat -9px -123px / 33px;
+   height: 15px;
+   width: 15px;
+   margin-right: 10px;
+}
+
+.btn-help p.btn-caption {
+   display: none;
+}
+
+
+/*--- Drop-down Button --------------------------------------------------------*/
+
+.ddbtn-outer {
+   position: relative;
+   display: inline-block;
+   direction: initial;
+}
+
+.ddbtn-outer .btn-root .ddbtn-caption {
+   display: inline-block;
+}
+
+.ddbtn-outer .btn-root .ddbtn-arrow-down {
+   width: 10px;
+   height: 26px;
+   margin-left: 5px;
+   vertical-align: middle;
+   background: url('/Shared/Images/buttons.svg') no-repeat -9px -124px / 30px;
+   display: inline-block;
+}
+
+.ddbtn-outer .btn-root.btn-root-disabled .ddbtn-arrow-down {
+   opacity: 0.4;
+}
+
+.ddbtn-options {
+   display: none;
+   position: absolute;
+   top: 100%;
+   text-align: left;
+   z-index: 2;
+   font-family: Lato2, Helvetica, Arial, sans-serif;
+   font-size: 12px;
+   background-color: #fefffe;
+   border-radius: 13px;
+   color: #3a3a3a;
+}
+
+.ddbtn-options > div {
+   display: block;
+   margin: 0;
+   border-radius: 3px;
+   border: none;
+   box-shadow: 1px 1px 5px #888888;
+   cursor: pointer;
+}
+
+.ddbtn-outer .ddbtn-options.expanded {
+   display: block;
+}
+
+.ddbtn-options .ddbtn-item {
+   border-radius: 3px;
+   padding: 7px 10px;
+}
+
+.ddbtn-options .ddbtn-item:first-child {
+   border-bottom-left-radius: 0;
+   border-bottom-right-radius: 0;
+}
+
+.ddbtn-options .ddbtn-item:last-child {
+   border-top-left-radius: 0;
+   border-top-right-radius: 0;
+}
+
+.ddbtn-options .ddbtn-item:hover {
+   background-color: #e6e6e6;
+   border-radius: 13px;
+}
+
+.ddbtn-options.left-oriented {
+   left: 2px;
+}
+
+.ddbtn-options.right-oriented {
+   right: 2px;
+}
+
+.ddbtn-options.top-oriented {
+   top: auto;
+   bottom: 25px;
+}
+
+.ddbtn-options ul {
+   display: block;
+   margin: 0;
+   padding: 2px;
+}
+
+.ddbtn-options li {
+   list-style: none;
+}
+
+.ddbtn-options li a, .ddbtn-options li a:link {
+   outline: 0;
+   font-size: 11px;
+   line-height: 11px;
+   color: #808080;
+   text-shadow:0 0 0 transparent;
+   display: block;
+   margin: 0 4px;
+   padding: 4px;
+   white-space: nowrap;
+}
+
+.ddbtn-options li a:hover, .ddbtn-options li a:active {
+   text-decoration: none;
+   background-color: #EDEDED;
+}
+
+.ddbtn-outer .btn-none.btn-icon p.btn-caption {
+   padding-left:20px;
+   padding-right: 5px;
+}
+
+.sk-ui-topmenu .ddbtn-options {
+   width: 100%;
+   box-shadow: 1px 1px 5px #888888;
+}
+
+/*--- Compound Drop-down Button -----------------------------------------------*/
+
+.sk-ddbtn-wrapper-compound {
+   margin: 0 1px;
+   border-radius: 3px;
+}
+
+.ddbtn-outer-compound .btn-root p.btn-caption {
+   padding-right: 13px;
+}
+
+.ddbtn-outer-compound .btn-root {
+   margin: 0;
+   border-radius: 10px;
+}
+
+.ddbtn-outer-compound .btn-root.btn-root-over {
+   border-right-color: #20964c;
+}
+
+.ddbtn-outer-compound.ddbtn-outer .ddbtn-arrow-compound {
+   cursor: pointer;
+   position: relative;
+   display: inline-block;
+   width: 20px;
+   height: 30px;
+   vertical-align: top;
+   border-radius: 0 3px 3px 0;
+   border-left: none;
+}
+
+.ddbtn-outer-compound.ddbtn-outer .ddbtn-arrow-compound.btn-primary:hover {
+   background-color: #35b291;
+}
+
+.ddbtn-outer-compound.ddbtn-outer .ddbtn-arrow-compound:after {
+   content: '';
+   position: absolute;
+   display: block;
+   top: 0;
+   bottom: 0;
+   left: 0;
+   right: 0;
+   background: url('/Shared/Images/buttons.svg') no-repeat -5px -120px / 30px;
+}
+
+
+.btn-upload, .sk-cssc-Window div.btn-upload {
+   height: 25px;
+   line-height: 20px;
+   border-radius: 3px;
+   border: 1px solid #d5d5d5;
+   text-transform: capitalize;
+   background-color: #fff;
+}
+.btn-upload p.btn-caption {
+   line-height: 25px;
+   color: #000000;
+}
+.btn-upload-switch-image p.btn-caption {
+   color: #0098E3;
+}
+
+
+.btn-upload-switch-file {
+   vertical-align: bottom;
+   margin-left: 10px;
+   width: 25px;
+   height: 25px;
+}
+.btn-upload-switch-file.btn-icon p.btn-caption {
+   background-position: 0 -783px;
+   width: 25px;
+   height: 25px;
+   padding: 0;
+   font-weight: bold;
+   font-size: 10px;
+   color: #ffffff;
+   line-height: 7px;
+}
+
+.btn-upload-switch-file p.btn-caption {
+   background-position: 0 -721px;
+}
+
+.ddbtn-options .ddbtn-options-arrow-up {
+   width: 0;
+   position: absolute;
+   height: 0px;
+   border-bottom: 8px solid #ffffff;
+   border-left: 11px solid transparent;
+   border-right: 10px solid transparent;
+   top: -5px;
+   left: 56px;
+   color: #ffffff;
+}
