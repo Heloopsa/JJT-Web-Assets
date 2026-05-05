@@ -1,0 +1,90 @@
+SK.React = SK.React || {};
+SK.React.Component = SK.React.Component || {};
+SK.React.Component.Link = class extends React.Component {
+  static EMPTY_LINK = 'javascript:void(0)';
+
+  /**
+   *
+   * @method constructor
+   * @private
+   *
+   * @param  {Object}    props
+   */
+  constructor(props) {
+    super(props);
+    this.state = this.constructor.getLinkOptionsState(this.props);
+  }
+
+  /**
+   *
+   * @method getDerivedStateFromProps
+   * @private
+   *
+   * @param  {Object}                  next_props
+   */
+  static getDerivedStateFromProps(next_props) {
+    return SK.React.Component.Link.getLinkOptionsState(next_props);
+  }
+
+  /**
+   *
+   * @method getLinkOptionsState
+   * @private
+   *
+   * @param  {Object}          props
+   */
+  static getLinkOptionsState(props) {
+    let {
+      internalLink,
+      externalLink,
+      default_value,
+      href,
+      options = {},
+      link = null,
+      data_attributes = false,
+      onClick = () => {},
+      ...attr
+    } = props;
+
+    // Process link content and if is not passed but internal link is passed, use it
+    href =
+    // Process internal link components to get only the url
+    SK.LinkSerializer.deserialize(internalLink || link) ||
+    // Asume is node_id and not composite link, so deserialize it before proceeding
+    SK.Util.deserializeNodeId(internalLink || link);
+
+    // If link is number, or an anchor, print it with server side placeholder
+    var link_content = Number(href) || /^anchor_\d+_\d+/.test(href) ? 'page_node_id://' + SK.Singletons.env.get('user_id') + '_' + href : SK.Util.buildLink(href);
+    href = (href ? link_content : externalLink) || default_value;
+    var is_link_active = href != SK.React.Component.Link.EMPTY_LINK;
+    return {
+      ...attr,
+      href: is_link_active ? href : '#',
+      target: options.target || null,
+      rel: options.rel || null,
+      'data-target': data_attributes ? options.target : null,
+      'data-href': data_attributes ? options.href : null,
+      onClick: event => {
+        if (!is_link_active) {
+          event.preventDefault();
+        }
+        onClick(event);
+      }
+    };
+  }
+
+  /**
+   *
+   * @method render
+   * @private
+   *
+   * @return {Object}
+   */
+  render() {
+    return /*#__PURE__*/React.createElement("a", this.state, !SK.Singletons.env.get('admin_mode') && ![null, '', '_self'].includes(this.state.target) && /*#__PURE__*/React.createElement("img", {
+      alt: "(@@(External link opens in new tab or window)@@)",
+      src: "/Shared/Images/blank.gif#SYSTEM",
+      className: "sk-system-hidden-element"
+    }), this.props.children);
+  }
+};

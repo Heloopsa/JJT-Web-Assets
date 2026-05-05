@@ -1,0 +1,195 @@
+/* -------------------------------------------------------------------------- */
+/* --- Buttons -------------------------------------------------------------- */
+/* -------------------------------------------------------------------------- */
+if ( typeof( SK ) == 'undefined' ) SK = {};
+if ( typeof( SK.UI ) == 'undefined' ) SK.UI = {};
+if ( typeof( SK.UI.Object ) == 'undefined' ) SK.UI.Object = {};
+if ( typeof( SK.UI.Properties ) == 'undefined' ) SK.UI.Properties = {};
+if ( typeof( SK.UI.Object.Properties ) == 'undefined' ) SK.UI.Object.Properties = {};
+
+SK.UI.Button = SK.UI.Button || new Class({
+   base_class  : 'btn-primary',
+   manager     : null,
+   properties  : null,
+   isEnabled   : null,
+   initialize: function( manager, properties, enabled ) {
+      this.manager      = manager;
+      this.properties   = properties;
+      /**
+       * Available properties:
+       *    - "class"            String   custom class name for the root DOM element
+       *    - "caption"          String   text caption
+       *    - "event"            String   name of the event which should be fired by the 'manager' on click
+       *    - "pass_event_obj"   Boolean  whether to pass the event {} to the handler when the button is clicked (default false)
+      **/
+
+      var doc           = properties.document || document;
+
+      this.btn_wrapper  = doc.newElement( 'div', {
+         "class": 'btn-root ' + Array.pick([ properties["class"], this.base_class ])
+      }).store('button:instance', this);
+
+      this.caption      = doc.newElement( 'p', {
+         "class"  : "btn-caption",
+         "html"   : properties.caption
+      });
+
+      if(properties["class"]) {
+         this.btn_wrapper.addClass(properties["class"]);
+      }
+
+      if(properties["styles"] && properties["styles"]["margin-top"]) {
+         this.btn_wrapper.setStyle('margin-top', properties["styles"]["margin-top"]);
+      }
+
+      this.eventListeners = {
+         state_enabled: {
+            per_element: [
+               {
+                  element: this.btn_wrapper,
+                  events: {
+                     "selectstart"  : this.onSelectStart.bind(this),
+                     "mousedown"    : this.onMouseDown.bind(this),
+                     "mouseup"      : this.onMouseUp.bind(this),
+                     "mouseover"    : this.onMouseOver.bind(this),
+                     "mouseout"     : this.onMouseOut.bind(this),
+                     "click"        : this.onClick.bind(this),
+                  }
+               }
+            ]
+         },
+         state_disabled: {
+            per_element: [
+               {
+                  element  : this.btn_wrapper,
+                  events   : {
+
+                  }
+               }
+            ]
+         }
+      }
+
+      this.setEnabled(Array.pick([enabled, true]));
+
+      this.btn_wrapper.getManager = function () {
+         return this;
+      }.bind(this);
+
+      return this.btn_wrapper.grab(
+            this.caption
+         ).addEvents({
+            setEnabled  : this.setEnabled.bind(this),
+            setSelected : this.setSelected.bind(this),
+            setClass    : this.setClass.bind(this),
+            setCaption  : this.setCaption.bind(this),
+         });
+   },
+   manageEventListners: function(is_enabled, events_to_skip) {
+      if( this.isEnabled == is_enabled ) {
+         return;
+      }
+      this.isEnabled = is_enabled;
+
+      events_to_skip = Array.convert(events_to_skip);
+      for(var state_name in this.eventListeners) {
+         for( var i = 0; i < this.eventListeners[state_name].per_element.length; i++ ) {
+            var element = this.eventListeners[state_name].per_element[i].element;
+            var events  = this.eventListeners[state_name].per_element[i].events;
+            var method  = ((state_name == 'state_enabled' && is_enabled == true) ||
+                           (state_name == 'state_disabled' && is_enabled == false)) ? 'addEvent' : 'removeEvent';
+            for (var event_name in events) {
+               if (events_to_skip.contains(event_name))
+                  continue;
+               element[method](event_name, events[event_name]);
+            }
+         };
+      }
+   },
+   setEnabled: function(is_enabled) {
+
+      this.manageEventListners(is_enabled);
+
+      if(!this.isEnabled) {
+         this.btn_wrapper.addClass('btn-root-disabled');
+      } else {
+         this.btn_wrapper.removeClass('btn-root-disabled');
+      }
+   },
+   enable: function () {
+      this.setEnabled(true);
+   },
+   disable: function() {
+      this.setEnabled(false);
+   },
+   setSelected: function(is_selected, is_clickable) {
+
+      this.manageEventListners(!is_selected, is_clickable ? 'click' : null);
+
+      if(!this.isEnabled) {
+         this.btn_wrapper.addClass('btn-outer-down');
+      } else {
+         this.btn_wrapper.removeClass('btn-outer-down');
+      }
+   },
+   setClass: function( data ) {
+      data = data || this.base_class;
+      this.btn_wrapper.classList.value = `btn-root ${data}`;
+   },
+   setCaption: function( caption ) {
+      this.caption.set('html', caption);
+   },
+   select: function () {
+      this.setSelected(true);
+   },
+   deselect: function() {
+      this.setSelected(false);
+   },
+
+   onSelectStart   : function () {
+      return false;
+   },
+
+   onMouseDown     : function ( e ) {
+      this.btn_wrapper.addClass('btn-root-down');
+   },
+
+   onMouseUp       : function ( e ) {
+      this.btn_wrapper.removeClass('btn-root-down');
+   },
+
+   onMouseOver     : function ( e ) {
+      this.btn_wrapper.addClass('btn-root-over');
+   },
+
+   onMouseOut      : function ( e ) {
+      this.btn_wrapper.removeClass('btn-root-over');
+   },
+
+   onClick         : function ( e ) {
+      if((this.properties.event != null)) {
+         this.manager.fireEvent( this.properties.event, this.properties.pass_event_obj ? arguments : [] );
+      }
+   },
+
+   getDomNode           : function () {
+      return this.btn_wrapper;
+   },
+
+   getCaptionElement : function () {
+      return this.caption;
+   },
+
+   /**
+    * Define get enabled state, without renaming the property, so it will not require renaming it to all classes that inherit this class
+    *
+    * @method getEnabledState
+    * @private
+    *
+    * @return {Boolean}
+    */
+   getEnabledState : function () {
+      return this.isEnabled;
+   }
+
+});
